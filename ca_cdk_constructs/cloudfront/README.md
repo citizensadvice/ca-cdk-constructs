@@ -305,7 +305,7 @@ Every resource is named `<env>-<region-short>-<type>-<namespace>`, for example
 limit on load balancer names, and must be unique per account and region.
 
 The log bucket is the exception. It uses S3's account-regional namespace, so CloudFormation
-appends the account and region and the name reads `prod-s3-casebook-<account>-<region>-an`.
+appends the account and region and the name reads `prod-s3-casebook-cf-logs-<account>-<region>-an`.
 
 Because the load balancer, target group and security group have explicit physical names,
 CloudFormation cannot replace them in place. Any update that requires a replacement is
