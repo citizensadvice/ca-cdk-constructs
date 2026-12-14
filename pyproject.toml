@@ -2,7 +2,7 @@
 name = "ca-cdk-constructs"
 version = "0.19.0"
 description = "Shared CDK constructs"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [{ name = "Citizens Advice", email = "cloud.engineering@citizensadvice.org.uk" }]
 dependencies = [
@@ -32,6 +32,7 @@ dev = [
     "syrupy>=4.9",
     "ruff>=0.13.0",
     "mypy>=1.18.2",
+    "zizmor>=1.33.1,<2.0"
 ]
 
 [build-system]
