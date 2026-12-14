@@ -18,6 +18,7 @@ jobs:
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
         with:
           ref: main
+          persist-credentials: false
 
       - name: Setup Just
         uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
@@ -52,4 +53,5 @@ jobs:
         if: steps.check.outputs.is_version_bump == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: just create-automatic-update-draft-release ${{ steps.check.outputs.version }}
+          STEPS_CHECK_OUTPUTS_VERSION: ${{ steps.check.outputs.version }}
+        run: just create-automatic-update-draft-release ${STEPS_CHECK_OUTPUTS_VERSION}

@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
         with:
           fetch-depth: 0 # Fetch all history for tags and commits
+          persist-credentials: false
 
       - name: Setup Just
         uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
@@ -101,6 +102,7 @@ jobs:
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Just
         uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
@@ -131,12 +133,16 @@ jobs:
           echo "Bumped to version: $new_version"
 
       - name: Push version bump
-        run: just push-branch-to-origin ${{ steps.branch.outputs.branch_name }}
+        run: just push-branch-to-origin ${STEPS_BRANCH_OUTPUTS_BRANCH_NAME}
+        env:
+          STEPS_BRANCH_OUTPUTS_BRANCH_NAME: ${{ steps.branch.outputs.branch_name }}
 
       - name: Create Pull Request
         env:
           GH_TOKEN: ${{ github.token }}
-        run: just create-automatic-update-pr ${{ steps.bump.outputs.new_version }} ${{ steps.branch.outputs.branch_name }}
+          STEPS_BUMP_OUTPUTS_NEW_VERSION: ${{ steps.bump.outputs.new_version }}
+          STEPS_BRANCH_OUTPUTS_BRANCH_NAME: ${{ steps.branch.outputs.branch_name }}
+        run: just create-automatic-update-pr ${STEPS_BUMP_OUTPUTS_NEW_VERSION} ${STEPS_BRANCH_OUTPUTS_BRANCH_NAME}
 
   update-version-bump-pr:
     needs: check-release-needed
@@ -149,6 +155,7 @@ jobs:
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Configure Git
         run: |
@@ -157,7 +164,7 @@ jobs:
 
       - name: Update PR branch with latest main
         run: |
-          branch_name="${{ needs.check-release-needed.outputs.existing_pr_branch }}"
+          branch_name="${NEEDS_CHECK_RELEASE_NEEDED_OUTPUTS_EXISTING_PR_BRANCH}"
           echo "Updating branch: $branch_name"
 
           # Fetch and checkout the PR branch
@@ -171,3 +178,5 @@ jobs:
           git push origin "$branch_name" --force-with-lease
 
           echo "Successfully updated $branch_name with latest changes from main"
+        env:
+          NEEDS_CHECK_RELEASE_NEEDED_OUTPUTS_EXISTING_PR_BRANCH: ${{ needs.check-release-needed.outputs.existing_pr_branch }}
