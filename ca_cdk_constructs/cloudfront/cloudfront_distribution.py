@@ -143,7 +143,7 @@ class CloudFrontDistribution(Construct):
     Every resource is named `<env>-<region-short>-<type>-<namespace>`, for example
     `prod-euw2-alb-casebook`. The log bucket is the one exception: it uses S3's
     account-regional namespace, so CloudFormation appends the account and region itself
-    and the name reads `prod-s3-casebook-<account>-<region>-an`.
+    and the name reads `prod-s3-casebook-cf-logs-<account>-<region>-an`.
 
     :param scope: The scope of the construct, usually self.
     :param id: The id of the construct.
@@ -349,7 +349,7 @@ class CloudFrontDistribution(Construct):
         bucket = Bucket(
             self,
             "AccessLogs",
-            bucket_name_prefix=f"{self._env}-s3-{self._namespace}",
+            bucket_name_prefix=f"{self._env}-s3-{self._namespace}-cf-logs",
             bucket_namespace=BucketNamespace.ACCOUNT_REGIONAL,
             object_ownership=ObjectOwnership.BUCKET_OWNER_ENFORCED,
             encryption=BucketEncryption.S3_MANAGED,
